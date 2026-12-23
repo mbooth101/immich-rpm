@@ -1,0 +1,55 @@
+From 52c20fc74f944c477c7d34299f9076828abf8feb Mon Sep 17 00:00:00 2001
+From: Mat Booth <mat.booth@gmail.com>
+Date: Tue, 22 Dec 2026 15:38:29 +0000
+Subject: [PATCH] Install the model catalog inside the package
+
+models.yaml lives at the repository root and is added to the wheel as a
+top-level file, so it gets installed directly into site-packages, where
+it can clash with other distributions. Move it into the immich_model
+package and look it up next to constants.py instead.
+---
+ immich_model/constants.py               | 4 ++--
+ models.yaml => immich_model/models.yaml | 0
+ pyproject.toml                          | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+ rename models.yaml => immich_model/models.yaml (100%)
+
+diff --git a/immich_model/constants.py b/immich_model/constants.py
+index 95495df..09cbe33 100644
+--- a/immich_model/constants.py
++++ b/immich_model/constants.py
+@@ -87,8 +87,8 @@ RKNN_SOCS = list(Soc)
+ 
+ SUBMODELS = list(Submodel)
+ 
+-CATALOG = Path(__file__).resolve().parents[1] / "models.yaml"
+-FIXTURES = CATALOG.parent / "ci"
++CATALOG = Path(__file__).resolve().parent / "models.yaml"
++FIXTURES = CATALOG.parents[1] / "ci"
+ 
+ 
+ @cache
+diff --git a/models.yaml b/immich_model/models.yaml
+similarity index 100%
+rename from models.yaml
+rename to immich_model/models.yaml
+diff --git a/pyproject.toml b/pyproject.toml
+index 9c4cf85..4b353a8 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -70,10 +70,10 @@ url = "https://download.pytorch.org/whl/cpu"
+ explicit = true
+ 
+ [tool.hatch.build.targets.sdist]
+-include = ["immich_model", "models.yaml"]
++include = ["immich_model"]
+ 
+ [tool.hatch.build.targets.wheel]
+-include = ["immich_model", "models.yaml"]
++include = ["immich_model"]
+ 
+ [build-system]
+ requires = ["hatchling"]
+-- 
+2.56.1
+
