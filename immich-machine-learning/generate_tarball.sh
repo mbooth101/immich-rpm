@@ -4,7 +4,7 @@ set -e
 
 VERSION=$1
 
-if [ ! -f "v$VERSION-bundled.tar.xz" ] ; then
+if [ ! -f "v$VERSION.tar.xz" ] ; then
 	wget https://github.com/immich-app/immich/archive/refs/tags/v$VERSION.tar.gz
 	tar xf v$VERSION.tar.gz
 	rm v$VERSION.tar.gz

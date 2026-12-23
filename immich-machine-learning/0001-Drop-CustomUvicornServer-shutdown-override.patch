@@ -1,6 +1,6 @@
-From dc13f2527c0a5588834a48a838ba070fa6b9a538 Mon Sep 17 00:00:00 2001
+From c714647285adaabf57c84243b9094f140017ceca Mon Sep 17 00:00:00 2001
 From: Mat Booth <mat.booth@gmail.com>
-Date: Tue, 27 Oct 2026 21:03:51 +0000
+Date: Wed, 23 Dec 2026 11:49:33 +0000
 Subject: [PATCH] Drop CustomUvicornServer shutdown override
 
 The override closes gunicorn's listening sockets before uvicorn closes
@@ -19,7 +19,7 @@ needed.
  1 file changed, 1 insertion(+), 10 deletions(-)
 
 diff --git a/immich_ml/config.py b/immich_ml/config.py
-index 8b383f5..77ce16e 100644
+index 2a5f47c..d910bdf 100644
 --- a/immich_ml/config.py
 +++ b/immich_ml/config.py
 @@ -3,7 +3,6 @@ import logging
@@ -29,8 +29,8 @@ index 8b383f5..77ce16e 100644
 -from socket import socket
  
  from gunicorn.arbiter import Arbiter
- from pydantic import BaseModel
-@@ -151,18 +150,10 @@ log = logging.getLogger("ml.log")
+ from pydantic import BaseModel, Field
+@@ -147,18 +146,10 @@ log = logging.getLogger("ml.log")
  log.setLevel(LOG_LEVEL)
  
  
@@ -51,5 +51,5 @@ index 8b383f5..77ce16e 100644
          await server.serve(sockets=self.sockets)
          if not server.started:
 -- 
-2.55.0
+2.56.1
 
