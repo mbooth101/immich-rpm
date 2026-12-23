@@ -3,7 +3,7 @@
 
 Name:           immich
 Version:        2.7.5
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        Self-hosted photo and video management solution
 
 # Bundled GoogleSans and GoogleSansCode web fonts are OFL-1.1
@@ -38,7 +38,7 @@ Requires: nodejs22
 # Fedora's node is built with small-icu, which crashes on Intl.Segmenter
 Requires: nodejs22-full-i18n
 %endif
-Requires: python3-immich_ml+cpu = %{version}
+Requires: python3-immich_ml+cpu >= %{version}
 Requires: valkey
 Requires: VectorChord
 
@@ -241,6 +241,9 @@ export npm_config_manage_package_manager_versions=false
 %dir %attr(0750,immich,immich) %{_sharedstatedir}/immich
 
 %changelog
+* Wed Dec 23 2026 Mat Booth <mat.booth@gmail.com> - 2.7.5-9
+- Relax version constraint on immich-ml
+
 * Tue Oct 27 2026 Mat Booth <mat.booth@gmail.com> - 2.7.5-8
 - Fix expected location of pg_dump
 - Limit build to x86 and aarch64
