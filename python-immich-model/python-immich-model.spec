@@ -6,7 +6,7 @@
 
 Name:           python-immich-model
 Version:        0.2.0^git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        ONNX model preparation for Immich machine learning
 
 License:        AGPL-3.0-only
@@ -40,6 +40,9 @@ sed -i -e '/^requires-python/s/,<[0-9.]*//' pyproject.toml
 # Don't package the CLI
 sed -i -e '/^\[project.scripts\]/,/^$/d' pyproject.toml
 
+# Requirement for this ceiling does not apply to the versions packaged
+sed -i -e '/safetensors/s/,<[0-9.]*//' pyproject.toml
+
 %generate_buildrequires
 %pyproject_buildrequires
 
@@ -57,5 +60,8 @@ sed -i -e '/^\[project.scripts\]/,/^$/d' pyproject.toml
 %license LICENSE
 
 %changelog
+* Wed Dec 23 2026 Mat Booth <mat.booth@gmail.com> - 0.2.0^git8bf3fd1-2
+- Relax restriction on safetensors version
+
 * Tue Dec 22 2026 Mat Booth <mat.booth@gmail.com> - 0.2.0^20261005git8bf3fd1-1
 - Initial package
