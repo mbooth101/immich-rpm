@@ -2,7 +2,7 @@
 
 Name:           immich-machine-learning
 Version:        3.3.6
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Self-hosted photo and video management solution
 
 # One file is Apache 2.0 licensed:
@@ -51,6 +51,10 @@ sed -i -e '/"onnx>/s/=1\.22/=1.17/g' \
 # Call python3 explicitly
 sed -i -e 's/"python"/"python3"/' immich_ml/__main__.py
 
+# This option is invalid on the version of gunicorn shipped with Fedora,
+# can be removed when gunicorn is updated to >=25.1
+sed -i -e '/"--no-control-socket"/d' immich_ml/__main__.py
+
 %generate_buildrequires
 %pyproject_buildrequires -g test -x cpu
 
@@ -97,6 +101,9 @@ install -dm 0750 %{buildroot}%{_localstatedir}/lib/%{name}
 %dir %attr(750,immich_ml,immich_ml) %{_localstatedir}/lib/%{name}
 
 %changelog
+* Wed Dec 23 2026 Mat Booth <mat.booth@gmail.com> - 3.3.6-2
+- Fix launching on gunicorn <25
+
 * Wed Dec 23 2026 Mat Booth <mat.booth@gmail.com> - 3.3.6-1
 - Update to upstream release 3.3.6
 
